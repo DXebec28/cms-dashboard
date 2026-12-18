@@ -403,3 +403,9 @@ try {
 
     showMessage("Check your browser storage and reload the page.", "error");
 }
+
+form.addEventListener("input", () => {
+    if (get("form-message").className === "success") {
+        showMessage("");
+    }
+});
