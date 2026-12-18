@@ -923,3 +923,47 @@ input[type="file"]::file-selector-button:hover {
         transition: none;
     }
 }
+
+/* Sidebar icons */
+
+.sidebar .logo {
+    display: inline-flex;
+    align-items: center;
+    margin-inline: 8px;
+    font-size: 22px;
+}
+
+.logo img {
+    margin-right: 9px;
+}
+
+.sidebar-nav a {
+    gap: 10px;
+}
+
+.sidebar-nav svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 600px) {
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible;
+    }
+
+    .sidebar-nav a {
+        gap: 7px;
+        padding: 12px 6px;
+        white-space: normal;
+    }
+}
