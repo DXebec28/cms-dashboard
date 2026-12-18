@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ContentHub is a simple dashboard for managing website content and images.">
+
+    <title>ContentHub | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="#dashboard" class="logo">
+                Content<span>Hub</span>
+            </a>
+
+            <p class="sidebar-label">Workspace</p>
+
+            <nav class="sidebar-nav" aria-label="Dashboard navigation">
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#content">All Content</a>
+                <a href="#editor">Add Content</a>
+                <a href="#media">Media Library</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://dxebec28.github.io/">
+                    Developer Portfolio
+                </a>
+                <p>ContentHub v1.0</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="muted">Content management</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="profile">
+                    <span class="avatar" aria-hidden="true">K</span>
+
+                    <div>
+                        <strong>Kai</strong>
+                        <p class="muted">Demo Admin</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard overview -->
+            <section id="dashboard" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p class="muted">
+                            A quick look at your website content.
+                        </p>
+                    </div>
+
+                    <a href="#editor" class="button primary">
+                        + New Content
+                    </a>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Total Content</p>
+                        <strong id="total-count">0</strong>
+                    </article>
+
+                    <article class="stat-card published">
+                        <p>Published</p>
+                        <strong id="published-count">0</strong>
+                    </article>
+
+                    <article class="stat-card draft">
+                        <p>Drafts</p>
+                        <strong id="draft-count">0</strong>
+                    </article>
+
+                    <article class="stat-card media">
+                        <p>Media Files</p>
+                        <strong id="media-count">0</strong>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Content list -->
+            <section id="content" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>All Content</h2>
+                        <p class="muted">
+                            View and manage your content.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel">
+
+                    <div class="filters">
+                        <div class="field">
+                            <label for="search">Search</label>
+                            <input
+                                type="search"
+                                id="search"
+                                placeholder="Search by title..."
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="category-filter">Category</label>
+                            <select id="category-filter">
+                                <option value="all">All categories</option>
+                                <option value="Page">Pages</option>
+                                <option value="Blog">Blog posts</option>
+                                <option value="Announcement">Announcements</option>
+                                <option value="Product">Products</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="status-filter">Status</label>
+                            <select id="status-filter">
+                                <option value="all">All statuses</option>
+                                <option value="Published">Published</option>
+                                <option value="Draft">Draft</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="content-table">
+                            <caption class="sr-only">
+                                Website content list
+                            </caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Last Updated</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="content-list">
+                                <!-- JavaScript adds content rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="empty-content" class="empty-state">
+                        No content found.
+                    </p>
+
+                </div>
+            </section>
+
+            <!-- Content editor -->
+            <section id="editor" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="editor-title">Add Content</h2>
+                        <p class="muted">
+                            Create or update your website content.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="content-form" class="panel content-form">
+
+                    <div class="field">
+                        <label for="content-title">Title</label>
+                        <input
+                            type="text"
+                            id="content-title"
+                            name="title"
+                            placeholder="Enter a title"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="content-category">Category</label>
+
+                            <select
+                                id="content-category"
+                                name="category"
+                                required
+                            >
+                                <option value="">Select category</option>
+                                <option value="Page">Page</option>
+                                <option value="Blog">Blog post</option>
+                                <option value="Announcement">Announcement</option>
+                                <option value="Product">Product</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="content-status">Status</label>
+
+                            <select id="content-status" name="status">
+                                <option value="Draft">Draft</option>
+                                <option value="Published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="content-body">Content</label>
+
+                        <textarea
+                            id="content-body"
+                            name="body"
+                            rows="6"
+                            maxlength="5000"
+                            placeholder="Write your content here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="content-image">
+                            Featured Image (optional)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="content-image"
+                            name="image"
+                            accept="image/png,image/jpeg,image/webp"
+                            aria-describedby="image-help"
+                        >
+
+                        <p id="image-help" class="muted">
+                            JPG, PNG or WebP. Maximum file size: 1 MB.
+                        </p>
+                    </div>
+
+                    <div id="image-preview" class="image-preview" hidden>
+                        <img
+                            id="preview-image"
+                            alt="Selected featured image"
+                        >
+
+                        <button
+                            type="button"
+                            id="remove-image"
+                            class="button secondary"
+                        >
+                            Remove Image
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button
+                            type="submit"
+                            id="save-button"
+                            class="button primary"
+                        >
+                            Save Content
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-edit"
+                            class="button secondary"
+                            hidden
+                        >
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <p id="form-message" role="status"></p>
+
+                </form>
+            </section>
+
+            <!-- Media library -->
+            <section id="media" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Media Library</h2>
+                        <p class="muted">
+                            Images attached to your website content.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div id="media-grid" class="media-grid">
+                        <!-- Uploaded images appear here -->
+                    </div>
+
+                    <p id="empty-media" class="empty-state">
+                        No images uploaded yet.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>ContentHub — Built by Phyo Hein Kyaw (Kai)</p>
+                <p>Portfolio demo. Data is stored in your browser.</p>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
