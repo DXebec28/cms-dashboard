@@ -225,6 +225,8 @@ function deletePost(post) {
     if (savePosts(remaining)) {
         if (editing === post) {
             resetEditor();
+        } else if (get("form-message").className === "success") {
+            showMessage("");
         }
 
         renderDashboard();
@@ -335,7 +337,7 @@ imageInput.addEventListener("change", () => {
     reader.readAsDataURL(file);
 });
 
-// Remove the selected image
+// Remove the featured image
 get("remove-image").addEventListener("click", () => {
     setImage("");
     showMessage("");
